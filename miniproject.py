@@ -5,12 +5,15 @@ ID = 0
 
 def add():
     global ID
-
     titles = input("Enter task title: ")
     Description = input("Enter task description: ")
 
-    ID += 1
+    for i in task:
+        if i["TITLE"] == titles and i["DESCRIPTION"] == Description:
+            print("Same values already exist!")
+            return
 
+    ID += 1
     dic = {
         "TITLE": titles,
         "DESCRIPTION": Description,
@@ -34,39 +37,57 @@ def view():
 
 def update():
     try:
-        ID = int(input("Enter ID: "))
+        task_id = int(input("Enter ID: "))
     except ValueError:
         print("Please enter a valid ID!")
         return
 
     for i in task:
-        if i["ID"] == ID:
+        if i["ID"] == task_id:
+
             new_titles = input("Enter task new title: ")
             new_Description = input("Enter task new description: ")
 
+            for j in task:
+                if (j["ID"] != task_id and j["TITLE"] == new_titles and j["DESCRIPTION"] == new_Description):
+                    print("Same values already exist!")  
+                    return           
+                if (j["ID"] == task_id and j["TITLE"] == new_titles and j["DESCRIPTION"] == new_Description):
+                    print("No changes made!")
+                    return                  
+
             i["TITLE"] = new_titles
             i["DESCRIPTION"] = new_Description
-
             print("Task updated successfully!")
-            break
-    else:
-        print("Task not found!")
+            return
+
+    print("Task not found!")
 
 
 def delete():
+    global ID
     try:
-        ID = int(input("Enter ID: "))
+        USER_ID = int(input("Enter ID: "))
     except ValueError:
         print("Please enter a valid ID!")
         return
 
-    for i in task:
-        if i["ID"] == ID:
-            task.remove(i)
-            print("Task deleted successfully!")
+    for i in task:        
+        if i["ID"] == USER_ID:
+            task.remove(i)        
             break
     else:
         print("Task not found!")
+        return        
+
+    counter = 1
+    for j in task:
+        j["ID"] = counter
+        counter += 1
+    ID = len(task)
+    print("Task deleted successfully!")
+
+
 
 
 def Completed():
